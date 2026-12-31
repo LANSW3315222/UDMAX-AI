@@ -26,7 +26,7 @@
     "start": "electron .",
     "preview": "node src/backend/httpServer.js",
     "start:web": "node src/backend/httpServer.js",
-    "test": "node --test tests/*.test.js",
+    "test": "node scripts/run-tests.js",
     "pack": "electron-builder --dir",
     "dist": "electron-builder --win nsis portable",
     "dist:linux": "electron-builder --linux AppImage deb"

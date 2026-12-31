@@ -30,23 +30,10 @@ jobs:
         with:
           node-version: '22'
           cache: 'npm'
-      - run: npm ci
+      - run: npm ci --no-audit --no-fund
       - run: npm test
       - name: Build Linux AppImage and deb
-        run: npm run dist:linux 2>&1 | tee build.log
-      - name: Collect failure log for diagnostics
-        if: failure()
-        shell: bash
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          cp build.log diag.log || echo "no build.log" > diag.log
-          git checkout --orphan diag-tmp
-          git rm -rf . >/dev/null 2>&1 || true
-          mv diag.log failure-log.txt
-          git add failure-log.txt
-          git commit -m "Linux build failure log"
-          git push --force origin HEAD:refs/heads/diag-build-logs-linux
+        run: npm run dist:linux
       - name: Collect Linux artifacts
         run: |
           mkdir -p release-bundle
@@ -66,24 +53,10 @@ jobs:
         with:
           node-version: '22'
           cache: 'npm'
-      - run: npm ci
+      - run: npm ci --no-audit --no-fund
       - run: npm test
       - name: Build Windows NSIS installer and portable exe
-        shell: bash
-        run: npm run dist 2>&1 | tee build.log
-      - name: Collect failure log for diagnostics
-        if: failure()
-        shell: bash
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          cp build.log diag.log || echo "no build.log" > diag.log
-          git checkout --orphan diag-tmp
-          git rm -rf . >/dev/null 2>&1 || true
-          mv diag.log failure-log.txt
-          git add failure-log.txt
-          git commit -m "Windows build failure log"
-          git push --force origin HEAD:refs/heads/diag-build-logs-windows
+        run: npm run dist
       - name: Collect Windows artifacts
         shell: bash
         run: |
@@ -125,8 +98,8 @@ jobs:
           VER: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
         run: |
           VERSION="${VER#v}"
-          cat > RELEASE_NOTES.md <<EOF
-          ## UDMAX ${VERSION} 本地多引擎聚合推理平台
+          cat > RELEASE_NOTES.md <<'EOF'
+          ## UDMAX __VERSION__ 本地多引擎聚合推理平台
 
           本版本为 UDMAX 2.5.3 开源正式发布版，包含 **Seppia / llama.cpp / Strata / Basalt** 四大本地推理引擎的统一管理与一键优化，支持 Electron 桌面端与纯 Node 无头 Web 服务模式。
 
@@ -134,20 +107,21 @@ jobs:
 
           | 平台 | 文件 | 说明 |
           | --- | --- | --- |
-          | Windows x64 | \`UDMAX-Setup-${VERSION}.exe\` | NSIS 安装版（可选安装目录、创建桌面/开始菜单快捷方式） |
-          | Windows x64 | \`UDMAX-Portable-${VERSION}.exe\` | 便携免安装版，双击即用 |
-          | Linux x86_64 | \`*.AppImage\` | 下载后 \`chmod +x\` 直接运行 |
-          | Linux amd64 | \`*.deb\` | Debian / Ubuntu 安装包（\`sudo dpkg -i\` 安装） |
-          | 全部平台 | \`UDMAX-Benchmarks-${VERSION}.zip\` | 精简测速报告 \`BENCHMARKS.md\` + 完整清洗明细 CSV（RTX 3080 Ti Laptop 16GB / RTX 2080 Super 8GB 实测） |
-          | 全部平台 | \`SHA256SUMS.txt\` | 上述产物的 SHA-256 校验值 |
+          | Windows x64 | `UDMAX-Setup-__VERSION__.exe` | NSIS 安装版（可选安装目录、创建桌面/开始菜单快捷方式） |
+          | Windows x64 | `UDMAX-Portable-__VERSION__.exe` | 便携免安装版，双击即用 |
+          | Linux x86_64 | `UDMAX-__VERSION__-linux-x86_64.AppImage` | 下载后 `chmod +x` 直接运行 |
+          | Linux amd64 | `*.deb` | Debian / Ubuntu 安装包（`sudo dpkg -i` 安装） |
+          | 全部平台 | `UDMAX-Benchmarks-__VERSION__.zip` | 精简测速报告 `BENCHMARKS.md` + 完整清洗明细 CSV（RTX 3080 Ti Laptop 16GB / RTX 2080 Super 8GB 实测） |
+          | 全部平台 | `SHA256SUMS.txt` | 上述产物的 SHA-256 校验值 |
 
           ### 使用提示
 
           - 桌面安装包未做代码签名：Windows SmartScreen 首次运行时点击「更多信息 → 仍要运行」；Linux AppImage 首次运行赋予可执行权限。
           - 推理引擎二进制与模型权重不内置于安装包中，首次打开后可在「引擎管理」页在线部署或导入本地引擎，并在「模型中心」导入或下载 GGUF / .strata / .basalt 模型。
           - 8GB 老卡（如 RTX 2080 Super，sm_75）建议选择 **Strata** 引擎（原生支持 sm_75）或将 llama.cpp 后端切换为 **Vulkan / CUDA 12**。
-          - 完整部署文档见仓库 [\`docs/DEPLOYMENT.md\`](https://github.com/LANSW3315222/UDMAX-AI/blob/main/docs/DEPLOYMENT.md)，显卡与模型实测数据见 [\`docs/BENCHMARKS.md\`](https://github.com/LANSW3315222/UDMAX-AI/blob/main/docs/BENCHMARKS.md)。
+          - 完整部署文档见仓库 [`docs/DEPLOYMENT.md`](https://github.com/LANSW3315222/UDMAX-AI/blob/main/docs/DEPLOYMENT.md)，显卡与模型实测数据见 [`docs/BENCHMARKS.md`](https://github.com/LANSW3315222/UDMAX-AI/blob/main/docs/BENCHMARKS.md)。
           EOF
+          sed -i "s/__VERSION__/${VERSION}/g" RELEASE_NOTES.md
 
       - name: Create or update GitHub Release
         env:

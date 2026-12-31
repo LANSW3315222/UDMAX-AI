@@ -28,8 +28,8 @@
     "start:web": "node src/backend/httpServer.js",
     "test": "node scripts/run-tests.js",
     "pack": "electron-builder --dir",
-    "dist": "electron-builder --win nsis portable",
-    "dist:linux": "electron-builder --linux AppImage deb"
+    "dist": "electron-builder --win nsis portable --publish never",
+    "dist:linux": "electron-builder --linux AppImage deb --publish never"
   },
   "devDependencies": {
     "electron": "^33.4.11",

@@ -1,0 +1,134 @@
+name: Release Builds
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag name to publish (e.g. v2.5.3)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm test
+      - name: Build Linux AppImage and deb
+        run: npm run dist:linux
+      - name: Collect Linux artifacts
+        run: |
+          mkdir -p release-bundle
+          cp dist/*.AppImage dist/*.deb release-bundle/
+          ls -lh release-bundle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-builds
+          path: release-bundle/*
+          if-no-files-found: error
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm test
+      - name: Build Windows NSIS installer and portable exe
+        run: npm run dist
+      - name: Collect Windows artifacts
+        shell: bash
+        run: |
+          mkdir -p release-bundle
+          cp dist/*.exe release-bundle/
+          ls -lh release-bundle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-builds
+          path: release-bundle/*
+          if-no-files-found: error
+
+  release:
+    needs: [build-linux, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-builds'
+          merge-multiple: true
+          path: assets
+      - name: Bundle benchmark report and checksums
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          TAG="${INPUT_TAG:-$REF_NAME}"
+          VER="${TAG#v}"
+          mkdir -p bench/UDMAX-Benchmarks/benchmarks
+          cp docs/BENCHMARKS.md bench/UDMAX-Benchmarks/
+          cp docs/benchmarks/*.csv bench/UDMAX-Benchmarks/benchmarks/
+          (cd bench && zip -r "../assets/UDMAX-Benchmarks-${VER}.zip" UDMAX-Benchmarks)
+          (cd assets && sha256sum * > SHA256SUMS.txt)
+          ls -lh assets
+          echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
+      - name: Write release notes
+        env:
+          VER: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          VERSION="${VER#v}"
+          cat > RELEASE_NOTES.md <<EOF
+          ## UDMAX ${VERSION} 本地多引擎聚合推理平台
+
+          本版本为 UDMAX 2.5.3 开源正式发布版，包含 **Seppia / llama.cpp / Strata / Basalt** 四大本地推理引擎的统一管理与一键优化，支持 Electron 桌面端与纯 Node 无头 Web 服务模式。
+
+          ### 下载说明
+
+          | 平台 | 文件 | 说明 |
+          | --- | --- | --- |
+          | Windows x64 | \`UDMAX-Setup-${VERSION}.exe\` | NSIS 安装版（可选安装目录、创建桌面/开始菜单快捷方式） |
+          | Windows x64 | \`UDMAX-Portable-${VERSION}.exe\` | 便携免安装版，双击即用 |
+          | Linux x86_64 | \`*.AppImage\` | 下载后 \`chmod +x\` 直接运行 |
+          | Linux amd64 | \`*.deb\` | Debian / Ubuntu 安装包（\`sudo dpkg -i\` 安装） |
+          | 全部平台 | \`UDMAX-Benchmarks-${VERSION}.zip\` | 精简测速报告 \`BENCHMARKS.md\` + 完整清洗明细 CSV（RTX 3080 Ti Laptop 16GB / RTX 2080 Super 8GB 实测） |
+          | 全部平台 | \`SHA256SUMS.txt\` | 上述产物的 SHA-256 校验值 |
+
+          ### 使用提示
+
+          - 桌面安装包未做代码签名：Windows SmartScreen 首次运行时点击「更多信息 → 仍要运行」；Linux AppImage 首次运行赋予可执行权限。
+          - 推理引擎二进制与模型权重不内置于安装包中，首次打开后可在「引擎管理」页在线部署或导入本地引擎，并在「模型中心」导入或下载 GGUF / .strata / .basalt 模型。
+          - 8GB 老卡（如 RTX 2080 Super，sm_75）建议选择 **Strata** 引擎（原生支持 sm_75）或将 llama.cpp 后端切换为 **Vulkan / CUDA 12**。
+          - 完整部署文档见仓库 [\`docs/DEPLOYMENT.md\`](https://github.com/LANSW3315222/UDMAX-AI/blob/main/docs/DEPLOYMENT.md)，显卡与模型实测数据见 [\`docs/BENCHMARKS.md\`](https://github.com/LANSW3315222/UDMAX-AI/blob/main/docs/BENCHMARKS.md)。
+          EOF
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --title "UDMAX ${RELEASE_TAG#v}" --notes-file RELEASE_NOTES.md
+            gh release upload "$RELEASE_TAG" assets/* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$RELEASE_TAG" assets/* --repo "$GITHUB_REPOSITORY" --title "UDMAX ${RELEASE_TAG#v}" --notes-file RELEASE_NOTES.md
+          fi

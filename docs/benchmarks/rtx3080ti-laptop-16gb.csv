@@ -1,0 +1,95 @@
+﻿GPU,引擎,引擎版本,测试类型,模型,关键参数,解码 tok/s,预填 tok/s,图像TTFT,带图解码 tok/s,开视觉纯文本 tok/s,加载 s,峰值显存 GiB,结果
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ3_S,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 10 --load-mode none",49.46,887.7,,,,8.3,14.24,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ3_S,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 8 --load-mode none",52.53,990.8,,,,6.2,14.93,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ3_S,"ctx=8k, KV=q4_0, FA=on, np=1, --n-cpu-moe 10 --load-mode none",51.66,910.8,,,,6.2,14.18,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ3_S,"ctx=32k, KV=q4_0, FA=on, np=1, --n-cpu-moe 10 --load-mode none",54.34,921,,,,6.2,14.35,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ3_S,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 10",52.13,762.4,,,,6.3,14.23,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ3_S,"ctx=16k, KV=q8_0, FA=on, np=1, --n-cpu-moe 10 --load-mode none",53.93,919,,,,6.2,14.33,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ3_S,"ctx=16k, KV=q4_0, FA=on, np=2, --n-cpu-moe 10 --load-mode none",54.01,890.5,,,,6.2,14.29,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ3_S,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 12 --moe-cache-mib 1024",69.97,808.4,,,,6.2,14.55,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ4_XS,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 12 --load-mode none",61.17,795,,,,38.3,14.5,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ4_XS,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 14 --load-mode none",56.14,732.7,,,,8.3,13.68,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ4_XS,"ctx=32k, KV=q4_0, FA=on, np=1, --n-cpu-moe 14 --load-mode none",58.89,738.2,,,,8.3,13.8,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Muse IQ3_S,"ctx=16k, KV=q8_0, FA=on, np=1, (默认参数)",27.89,841.6,,,,22.3,12.04,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Muse IQ3_S,"ctx=32k, KV=q4_0, FA=on, np=1, (默认参数)",27.59,848.2,,,,6.2,12.04,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Muse IQ3_S,"ctx=8k, KV=f16, FA=on, np=1, (默认参数)",27.7,840.5,,,,4.3,12.06,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Muse IQ3_S,"ctx=16k, KV=q8_0, FA=off, np=1, (默认参数)",-,-,,,,-,11.69,失败：显存超限或模型加载失败
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Muse IQ3_S,"ctx=16k, KV=q8_0, FA=on, np=2, (默认参数)",27.13,843.6,,,,6.1,12.08,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Muse IQ3_S,"ctx=16k, KV=q8_0, FA=on, np=1, -b 4096 -ub 1024",27.27,840.4,,,,4.2,12.18,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Muse IQ4_XS,"ctx=16k, KV=q4_0, FA=on, np=1, (默认参数)",28.63,943.5,,,,28.3,14.34,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ3_S,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 12 --moe-cache-mib 1024",70.12,819.1,,,,6.3,14.55,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ3_S,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 10 --moe-cache-mib 1024 --load-mode none",81.33,1029.9,,,,8.3,15.23,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ3_S,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 8 --moe-cache-mib 1024 --load-mode none",-,-,,,,-,14.43,失败：显存超限或模型加载失败
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ3_S,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 12 --moe-cache-mib 1536 --load-mode none",82.61,1011.2,,,,8.1,15.04,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ3_S,"ctx=32k, KV=q4_0, FA=on, np=1, --n-cpu-moe 12 --moe-cache-mib 1024 --load-mode none",79.45,938.1,,,,8.3,14.66,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ4_XS,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 12 --moe-cache-mib 1024 --load-mode none",70.65,868.4,,,,8.2,15.5,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ4_XS,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 14 --moe-cache-mib 1024",56.63,627.8,,,,6.3,14.69,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ3_S,"ctx=32k, KV=q4_0, FA=on, np=1, --n-cpu-moe 12 --moe-cache-mib 1024 --load-mode none",78.38,935.5,,,,8.3,14.66,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ4_XS,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 16 --moe-cache-mib 1024 --load-mode none",64.08,731.3,,,,10.3,13.88,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,纯文本,Qwen4 IQ4_XS,"ctx=32k, KV=q4_0, FA=on, np=1, --n-cpu-moe 16 --moe-cache-mib 1024 --load-mode none",62.56,729.4,,,,10.3,13.99,成功
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,多模态读图,Qwen4 IQ3_S,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 10 --load-mode none, 视觉GPU",,,1.26 s,47.69,51.69,,15.46,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,多模态读图,Qwen4 IQ3_S,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 10 --load-mode none, 视觉CPU",,,11.28 s,52.27,53.73,,14.32,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,多模态读图,Qwen4 IQ3_S,"ctx=32k, KV=q4_0, FA=on, np=1, --n-cpu-moe 10 --load-mode none, 视觉CPU",,,11.30 s,54.27,49.58,,14.43,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,多模态读图,Qwen4 IQ4_XS,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 12 --load-mode none, 视觉GPU",,,-,-,-,,15.62,失败：峰值显存 15.62 GiB 触发视觉编码中断
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,多模态读图,Qwen4 IQ4_XS,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 12 --load-mode none, 视觉CPU",,,11.55 s,60.78,60.74,,14.54,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,多模态读图,Muse IQ3_S,"ctx=16k, KV=q4_0, FA=on, np=1, (默认参数), 视觉CPU",,,75.40 s,28.34,28.28,,12.06,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,多模态读图,Muse IQ3_S,"ctx=8k, KV=q4_0, FA=on, np=1, (默认参数), 视觉GPU",,,0.12 s,-,27.9,,15.54,假成功（显存贴边，prompt_tokens=0 空回复）
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,多模态读图,Muse IQ3_XXS,"ctx=16k, KV=q4_0, FA=on, np=1, (默认参数), 视觉GPU",,,2.23 s,31.46,31.37,,14.75,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,多模态读图,Qwen4 IQ4_XS,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 16 --load-mode none, 视觉GPU",,,1.76 s,52.3,52.46,,14.05,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,多模态读图,Qwen4 IQ4_XS,"ctx=8k, KV=q4_0, FA=on, np=1, --n-cpu-moe 14 --load-mode none, 视觉GPU",,,1.63 s,51.48,51.52,,14.82,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,多模态读图,Qwen4 IQ3_S,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 10 --moe-cache-mib 512 --load-mode none, 视觉GPU",,,0.20 s,-,73.13,,15.59,假成功（显存贴边，prompt_tokens=0 空回复）
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,多模态读图,Qwen4 IQ3_S,"ctx=32k, KV=q4_0, FA=on, np=1, --n-cpu-moe 10 --load-mode none, 视觉GPU",,,1.26 s,48.63,50.53,,15.56,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,多模态读图,Qwen4 IQ3_S,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 14 --moe-cache-mib 1024 --load-mode none, 视觉GPU",,,1.28 s,79.7,74.1,,15.08,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,多模态读图,Qwen4 IQ4_XS,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 18 --moe-cache-mib 1024 --load-mode none, 视觉GPU",,,1.72 s,64.19,55.98,,14.26,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13741-cuda13.5,多模态读图,Qwen4 IQ4_XS,"ctx=16k, KV=q4_0, FA=on, np=1, --n-cpu-moe 16 --moe-cache-mib 1024 --load-mode none, 视觉GPU",,,1.60 s,68.25,59.86,,15.07,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),Strata,v0.2.42,纯文本,Qwen4 IQ3_S,"context=32k, kv=int8, reserve=1536MiB, mtp=off, vision=off, np=1",111.5,1615,,,,87.7,14.13,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Strata,v0.2.42,纯文本,Qwen4 IQ3_S,"context=64k, kv=int8, reserve=1536MiB, mtp=off, vision=off, np=1",110.63,1653.8,,,,80.8,14.13,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Strata,v0.2.42,纯文本,Qwen4 IQ3_S,"context=128k, kv=q4_0, reserve=1536MiB, mtp=off, vision=off, np=1",108.56,1501.2,,,,80.9,14.13,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Strata,v0.2.42,纯文本,Qwen4 IQ3_S,"context=32k, kv=q4_0, reserve=1024MiB, mtp=off, vision=off, np=1",112.22,1645.6,,,,80.7,14.63,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Strata,v0.2.42,纯文本,Qwen4 IQ3_S,"context=32k, kv=fp16, reserve=1536MiB, mtp=off, vision=off, np=1",110.86,1604.9,,,,78.8,14.13,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Strata,v0.2.42,纯文本,Qwen4 IQ3_S,"context=32k, kv=int8, reserve=1536MiB, mtp=on, vision=off, np=1",152.55,1622.5,,,,261.0,14.14,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Strata,v0.2.42,纯文本,Qwen4 IQ3_S,"context=32k, kv=int8, reserve=1536MiB, mtp=off, vision=off, np=2",113.56,1493.9,,,,72.8,14.03,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Strata,v0.2.42,纯文本,Qwen4 IQ4_XS,"context=32k, kv=int8, reserve=1536MiB, mtp=off, vision=off, np=1",103.44,1566.9,,,,147.7,14.13,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Strata,v0.2.42,纯文本,Qwen4 Compact 原生包 (.strata),"context=32k, kv=int8, reserve=1536MiB, mtp=off, vision=off, np=1",97.37,1877.3,,,,359.4,11.79,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Strata,v0.2.42,纯文本,Qwen4 IQ3_S,"context=32k, kv=int8, reserve=1536MiB, mtp=on, vision=off, np=1",138.85,1600.8,,,,91.8,14.14,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Strata,v0.2.42,多模态读图,Qwen4 IQ3_S,"context=32k, kv=int8, reserve=1536MiB, mtp=off, vision=on, np=1",,,1.47 s,116.15,103.04,,14.13,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),Strata,v0.2.42,多模态读图,Qwen4 Compact 原生包 (.strata),"context=32k, kv=int8, reserve=1536MiB, mtp=off, vision=gpu, np=1",,,0.58 s,99.43,92.14,,13.01,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),Strata,v0.2.42,多模态读图,Qwen4 Compact 原生包 (.strata),"context=32k, kv=int8, reserve=1536MiB, mtp=off, vision=cpu, np=1",,,4.64 s,100.59,96.35,,11.79,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),Strata,v0.2.42,多模态读图,Qwen4 IQ3_S,"context=32k, kv=int8, reserve=1536MiB, mtp=on, vision=on, np=1",,,1.50 s,155.08,132.5,,14.14,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),Basalt,v0.11.0-ampere.4,纯文本,Muse STQ (.basalt),"maxContext=16384, kv=nvfp4, reserve=1200MiB, spec='', vision=off, maxRunning=1",32.59,474.5,,,,10.3,11.78,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Basalt,v0.11.0-ampere.4,纯文本,Muse STQ (.basalt),"maxContext=8192, kv=nvfp4, reserve=1200MiB, spec='4', vision=off, maxRunning=1",56.26,485.1,,,,6.3,13.83,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Basalt,v0.11.0-ampere.4,纯文本,Muse STQ (.basalt),"maxContext=8192, kv=nvfp4, reserve=768MiB, spec='4', vision=off, maxRunning=1",62.24,485.1,,,,6.2,13.84,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Basalt,v0.11.0-ampere.4,纯文本,Muse STQ (.basalt),"maxContext=16384, kv=nvfp4, reserve=1200MiB, spec='2', vision=off, maxRunning=1",46.06,474.8,,,,6.3,13.83,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Basalt,v0.11.0-ampere.4,纯文本,Muse STQ (.basalt),"maxContext=65536, kv=nvfp4, reserve=1200MiB, spec='', vision=off, maxRunning=1",32.38,478.1,,,,6.3,11.78,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Basalt,v0.11.0-ampere.4,纯文本,Muse STQ (.basalt),"maxContext=16384, kv=nvfp4, reserve=1600MiB, spec='', vision=off, maxRunning=1",32.31,476.4,,,,6.2,11.78,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Basalt,v0.11.0-ampere.4,纯文本,Muse STQ (.basalt),"maxContext=16384, kv=nvfp4, reserve=1200MiB, spec='', vision=off, maxRunning=2",32.39,476.2,,,,8.2,12.1,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Basalt,v0.11.0-ampere.4,纯文本,Muse STQ (.basalt),"maxContext=16384, kv=nvfp4, reserve=1200MiB, spec='4', vision=off, maxRunning=1",54.46,484.5,,,,10.2,13.84,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Basalt,v0.11.0-ampere.4,多模态读图,Muse STQ (.basalt),"maxContext=16384, kv=nvfp4, reserve=1200MiB, spec='', vision=dynamic, maxRunning=1",,,4.04 s,33.39,33.46,,11.91,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),Basalt,v0.11.0-ampere.4,多模态读图,Muse STQ (.basalt),"maxContext=16384, kv=nvfp4, reserve=1200MiB, spec='', vision=cpu, maxRunning=1",,,-,-,-,,0.39,失败：参数不兼容
+RTX 3080 Ti Laptop 16GB (sm_86),Basalt,v0.11.0-ampere.4,多模态读图,Muse STQ (.basalt),"maxContext=16384, kv=nvfp4, reserve=1200MiB, spec='', vision=0, maxRunning=1",,,-,-,-,,0.39,失败：参数不兼容
+RTX 3080 Ti Laptop 16GB (sm_86),Basalt,v0.11.0-ampere.4,多模态读图,Muse STQ (.basalt),"maxContext=16384, kv=nvfp4, reserve=1200MiB, spec='4', vision=dynamic, maxRunning=1",,,4.00 s,49.09,64.85,,13.84,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),Seppia,v0.8.6,纯文本,Qwen4 IQ3_S,"ctx=8k, kv=int8, vramBudget=auto, drafter=none, vision=off, embedHost=auto",101.98,1973.5,,,,54.3,15.41,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Seppia,v0.8.6,纯文本,Qwen4 IQ3_S,"ctx=8k, kv=int8, vramBudget=12gb, drafter=none, vision=off, embedHost=auto",92.41,1307.5,,,,32.3,12.32,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Seppia,v0.8.6,纯文本,Qwen4 IQ3_S,"ctx=8k, kv=int8, vramBudget=13gb, drafter=none, vision=off, embedHost=auto",96.13,1456.8,,,,20.3,13.32,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Seppia,v0.8.6,纯文本,Qwen4 IQ3_S,"ctx=8k, kv=int8, vramBudget=12gb, drafter=auto, vision=off, embedHost=auto",92.27,1096.4,,,,26.3,12.33,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Seppia,v0.8.6,纯文本,Qwen4 IQ3_S,"ctx=8k, kv=int8, vramBudget=12gb, drafter=mtp, vision=off, embedHost=auto",100.98,1152,,,,26.3,12.33,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Seppia,v0.8.6,纯文本,Qwen4 IQ3_S,"ctx=16k, kv=int8, vramBudget=12gb, drafter=none, vision=off, embedHost=auto",91.02,1307.3,,,,20.3,12.32,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Seppia,v0.8.6,纯文本,Qwen4 IQ3_S,"ctx=32k, kv=int8, vramBudget=12gb, drafter=none, vision=off, embedHost=auto",90.66,1335,,,,20.3,12.32,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Seppia,v0.8.6,纯文本,Qwen4 IQ3_S,"ctx=16k, kv=fp8, vramBudget=12gb, drafter=none, vision=off, embedHost=auto",91.57,1362.7,,,,20.3,12.32,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Seppia,v0.8.6,纯文本,Qwen4 IQ3_S,"ctx=16k, kv=seal2, vramBudget=12gb, drafter=none, vision=off, embedHost=auto",90.31,1343.7,,,,20.3,12.32,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Seppia,v0.8.6,纯文本,Qwen4 IQ3_S,"ctx=8k, kv=int8, vramBudget=12gb, drafter=none, vision=off, embedHost=off",90.65,1296.4,,,,20.3,12.32,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Seppia,v0.8.6,纯文本,Qwen4 IQ4_XS,"ctx=8k, kv=int8, vramBudget=12gb, drafter=none, vision=off, embedHost=auto",83.06,1109.3,,,,22.3,12.32,成功
+RTX 3080 Ti Laptop 16GB (sm_86),Seppia,v0.8.6,多模态读图,Qwen4 IQ3_S,"ctx=8k, kv=int8, vramBudget=12gb, drafter=none, vision=on, embedHost=auto",,,0.79 s,95.97,81.34,,12.32,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),Seppia,v0.8.6,多模态读图,Qwen4 IQ3_S,"ctx=16k, kv=int8, vramBudget=12gb, drafter=none, vision=dynamic, embedHost=auto",,,0.77 s,97.13,88.45,,12.32,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),Seppia,v0.8.6,多模态读图,Qwen4 IQ3_S,"ctx=16k, kv=int8, vramBudget=12gb, drafter=mtp, vision=dynamic, embedHost=auto",,,0.88 s,118.3,97.14,,12.32,成功（读图已核验）
+RTX 3080 Ti Laptop 16GB (sm_86),Basalt,v0.11.0-ampere.2,纯文本,Muse STQ (.basalt),"ctx=8K, kv=int8, spec=16",116.4,,,,,14.07,,成功（代码 116.4 / 中文 47.8 t/s，TTFT 1.17s）
+RTX 3080 Ti Laptop 16GB (sm_86),Basalt,v0.11.0-ampere.2,纯文本,Muse STQ (.basalt),"ctx=64K, kv=int8, spec=16",103.9,,,,,14.03,,成功（代码 103.9 / 中文 53.9 t/s）
+RTX 3080 Ti Laptop 16GB (sm_86),Basalt,v0.11.0-ampere.2,纯文本,Muse STQ (.basalt),"ctx=128K, kv=nvfp4, spec=16",106.7,,,,,16.04,,成功（代码 106.7 / 中文 44.9 t/s）
+RTX 3080 Ti Laptop 16GB (sm_86),Basalt,v0.11.0-ampere.2,纯文本,Muse STQ (.basalt),"ctx=256K, kv=nvfp4, spec=0",28.3,,,,,17.4,,成功（代码 28.3 / 中文 28.2 t/s，保留 256K 关 spec）
+RTX 3080 Ti Laptop 16GB (sm_86),Basalt,v0.11.0-ampere.2,纯文本,Muse STQ (.basalt),"ctx=1M, kv=zha, spec=off",27.8,,,,,14.05,,成功（代码 27.8 / 中文 28.3 t/s，KV 叶子驻留内存）
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13710,纯文本,Muse UD-IQ3_XXS,"ctx=128k, kv=q4_0, -ngl 99, fa on",26.54,,,,,16.05,,成功（TTFT 0.9s）
+RTX 3080 Ti Laptop 16GB (sm_86),llama.cpp,b13710,纯文本,Muse UD-IQ3_XXS,"ctx=256k, kv=q4_0, -ngl 99, fa on",26.45,,,,,12.05,,成功（256K 全显存装载）
+RTX 3080 Ti Laptop 16GB (sm_86),Seppia,v0.8.5,纯文本,Qwen4 UD-IQ4_XS,"ctx=128k, kv=int8, vramBudget=10gb",60.96,,,,,55.07,11.04,成功（显存专家 16/40 层；vramBudget=auto 仅约 25 t/s）
+RTX 3080 Ti Laptop 16GB (sm_86),Strata,v0.2.42,纯文本,Qwen4 Compact (.strata),"ctx=128k, kv=q4_0",82.0,,,,,112.38,,成功（代码 82.0 / 中文 80.8 t/s）
+RTX 3080 Ti Laptop 16GB (sm_86),Strata,v0.2.42,纯文本,Qwen4 Compact (.strata),"ctx=256k, kv=q4_0",86.0,,,,,86.33,,成功（代码 86.0 / 中文 77.1 t/s）
+RTX 3080 Ti Laptop 16GB (sm_86),Strata,v0.2.42,纯文本,Flash-Next IQ3_S GGUF (~78 GiB),"ctx=128k, kv=q4_0, kv-resident 32k",32.6,,,,,201.06,,成功（代码 32.6 / 中文 34.3 t/s，内存专家驻留）

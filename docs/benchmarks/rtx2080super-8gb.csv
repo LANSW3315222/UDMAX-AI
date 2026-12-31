@@ -1,0 +1,70 @@
+﻿GPU,引擎,引擎版本,测试类型,模型,关键参数,解码 tok/s,预填 tok/s,图像TTFT,带图解码 tok/s,开视觉纯文本 tok/s,加载 s,峰值显存 GiB,结果
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,Qwen4 UD-IQ3_XXS,"16k, kv=q4_0, r=1024, mtp=off",57.69,890.5,,,,127.8,6.57,成功
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,Qwen4 UD-IQ3_XXS,"8k, kv=q4_0, r=1024, mtp=off",55.52,993,,,,145.2,6.57,成功
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,Qwen4 UD-IQ3_XXS,"32k, kv=q4_0, r=1024, mtp=off",58.94,979,,,,147.1,6.57,成功
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,Qwen4 UD-IQ3_XXS,"64k, kv=q4_0, r=1024, mtp=off",53.54,943,,,,145.1,6.58,成功
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,Qwen4 UD-IQ3_XXS,"32k, kv=int8, r=1024, mtp=off",60.13,1006.5,,,,141.0,6.58,成功
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,Qwen4 UD-IQ3_XXS,"16k, kv=q4_0, r=1536, mtp=off",56.62,954.3,,,,132.9,6.07,成功
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,Qwen4 UD-IQ3_XXS,"16k, kv=q4_0, r=640, mtp=off",61.33,999.5,,,,129.0,6.95,成功
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,Qwen4 UD-IQ3_XXS,"16k, kv=q4_0, r=1024, mtp=on",59.05,901.4,,,,277.1,6.59,成功
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,Qwen4 UD-IQ3_XXS,"16k, kv=int8, r=1024, mtp=on",59.93,950.2,,,,137.0,6.59,成功
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,Qwen4 UD-IQ3_XXS,"16k, kv=q4_0, r=1024, mtp=off, par=2",60.05,762.5,,,,133.0,6.51,成功
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,Qwen4 UD-IQ3_S,"16k, kv=q4_0, r=1024, mtp=off",-,-,,,,-,0.01,失败：GGUF 错配原生包档位（Compact）
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,Qwen4 UD-IQ4_XS,"32k, kv=int8, r=1024, mtp=off",63.24,856.5,,,,191.9,6.57,成功
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,原生包 Compact,"16k, kv=int8, r=1024, mtp=off",45.25,879.3,,,,89.2,6.61,成功
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,原生包 Compact,"32k, kv=int8, r=1024, mtp=on",46.9,859.3,,,,81.0,6.62,成功
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,多模态读图,Qwen4 UD-IQ3_XXS,"16k, kv=q4_0, r=1024, mtp=off, vis=on",,,-,-,-,,6.53,失败：模型缺少 mmproj，视觉未加载（HTTP 400）
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,多模态读图,Qwen4 UD-IQ3_XXS,"16k, kv=int8, r=1024, mtp=off, vis=gpu",,,-,-,-,,6.53,失败：模型缺少 mmproj，视觉未加载（HTTP 400）
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,多模态读图,Qwen4 UD-IQ3_XXS,"16k, kv=int8, r=1024, mtp=off, vis=cpu",,,-,-,-,,6.53,失败：模型缺少 mmproj，视觉未加载（HTTP 400）
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,多模态读图,Qwen4 UD-IQ3_XXS,"16k, kv=int8, r=1024, mtp=on, vis=on",,,-,-,-,,6.54,失败：模型缺少 mmproj，视觉未加载（HTTP 400）
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,多模态读图,原生包 Compact,"16k, kv=int8, r=1024, mtp=off, vis=gpu",,,1.13s,40.36,29.73,,6.62,成功（读图已核验）
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,多模态读图,原生包 Compact,"16k, kv=int8, r=1024, mtp=on, vis=gpu",,,1.14s,39.98,31.02,,6.62,成功（读图已核验）
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,Qwen4 UD-IQ3_S,"32k, kv=int8, r=768, mtp=off",-,-,,,,-,6.91,失败：首次预设转换后加载退出（原参数重试可通过）
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,Qwen4 UD-IQ3_XXS,"32k, kv=int8, r=640, mtp=off",61.22,1007,,,,138.4,7.6,成功
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,Qwen4 UD-IQ3_XXS,"32k, kv=int8, r=768, mtp=off",58.84,1044.7,,,,133.0,6.82,成功
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,Qwen4 UD-IQ4_XS,"32k, kv=int8, r=768, mtp=off",71.04,870,,,,198.1,6.82,成功
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,Qwen4 UD-IQ4_XS,"32k, kv=int8, r=768, mtp=off, draft=off",65.69,872.7,,,,149.7,6.82,成功
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,Qwen4 UD-IQ4_XS,"32k, kv=int8, r=768, mtp=off",67.57,925.8,,,,154.2,6.82,成功
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,Qwen4 UD-IQ4_XS,"32k, kv=int8, r=640, mtp=off",69.06,968.3,,,,165.0,6.95,成功
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,纯文本,Qwen4 UD-IQ3_S,"32k, kv=int8, r=768, mtp=off",60.12,1002,,,,111.9,6.83,成功
+RTX 2080 Super 8GB (sm_75),Strata,v0.2.42,多模态读图,Qwen4 UD-IQ3_S,"32k, kv=int8, r=768, mtp=off, vis=on",,,1.74s,81.4,59.97,,6.83,成功（读图已核验）
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"8192, --n-cpu-moe 32 --load-mode none, kv=q4_0",17.87,353.9,,,,12.3,5.42,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"8192, --n-cpu-moe 28 --load-mode none, kv=q4_0",20.15,398.8,,,,12.3,7.04,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"8192, --n-cpu-moe 26 --load-mode none, kv=q4_0",-,-,,,,-,7.35,失败：显存超限或模型加载失败
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"8192, --n-cpu-moe 24 --load-mode none, kv=q4_0",-,-,,,,-,0.02,失败：显存超限或模型加载失败
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"8192, --n-cpu-moe 28, kv=q4_0",18.38,221.9,,,,10.3,7.05,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"8192, --n-cpu-moe 30 --moe-cache-mib 256 --load-mode none, kv=q4_0",24.33,396.1,,,,12.3,6.48,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"8192, --n-cpu-moe 28 --load-mode none, -t 8, kv=q4_0",19.89,409.8,,,,12.3,7.09,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"8192, --n-cpu-moe 28 --load-mode none, -t 16, kv=q4_0",22.6,409.2,,,,12.3,7.11,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"8192, --n-cpu-moe 28 --load-mode none, -t 20, kv=q4_0",24.48,408.9,,,,12.3,7.11,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"4096, --n-cpu-moe 28 --load-mode none, kv=q4_0",19.73,400,,,,12.3,7.13,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"16384, --n-cpu-moe 28 --load-mode none, kv=q4_0",18.36,401.7,,,,12.3,7.2,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"32768, --n-cpu-moe 28 --load-mode none, kv=q4_0",19.15,402.3,,,,12.3,7.33,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"16384, --n-cpu-moe 26 --load-mode none, kv=q4_0",-,-,,,,-,7.35,失败：显存超限或模型加载失败
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"8192, --n-cpu-moe 28 --load-mode none, kv=q8_0",21.6,406.4,,,,12.1,7.22,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"8192, --n-cpu-moe 28 --load-mode none, kv=f16",22.26,271.3,,,,12.3,7.32,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"8192, --n-cpu-moe 28 --load-mode none -b 2048 -ub 512, kv=q4_0",21.4,405.5,,,,12.3,7.17,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"8192, --n-cpu-moe 28 --load-mode none, kv=q4_0, par=2",21.98,273.3,,,,12.3,7.18,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_S,"16384, --n-cpu-moe 28 --load-mode none, kv=q4_0",22.3,232.8,,,,14.3,6.82,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ4_XS,"16384, --n-cpu-moe 28 --load-mode none, kv=q4_0",27,380.7,,,,42.3,7.48,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Muse IQ3_XXS(稠密),"8192, ngl=24, kv=q4_0",2.59,109.9,,,,30.3,5.3,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Muse IQ3_XXS(稠密),"8192, ngl=30, kv=q4_0",3.2,187.6,,,,8.2,6.29,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Muse IQ3_XXS(稠密),"8192, ngl=36, kv=q4_0",3.96,223.6,,,,8.2,7.36,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,多模态读图,Qwen4 UD-IQ3_S,"8192, --n-cpu-moe 32 --load-mode none, kv=q4_0, vis=auto",,,3.23s,21.6,21.13,,6.46,成功（读图已核验）
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,多模态读图,Qwen4 UD-IQ3_S,"8192, --n-cpu-moe 34 --load-mode none, kv=q4_0, vis=auto",,,3.37s,20.54,20.79,,5.89,成功（读图已核验）
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,多模态读图,Qwen4 UD-IQ3_S,"16384, --n-cpu-moe 32 --load-mode none, kv=q4_0, vis=auto",,,3.26s,21.16,21.32,,6.64,成功（读图已核验）
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,多模态读图,Qwen4 UD-IQ3_S,"8192, --n-cpu-moe 28 --load-mode none, kv=q4_0, vis=auto, mmproj=CPU",,,15.53s,23.8,24.19,,7.05,成功（读图已核验）
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"16384, --n-cpu-moe 30 --moe-cache-mib 256 --load-mode none, -t 20, kv=q4_0",23.71,400.8,,,,14.3,6.66,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"16384, --n-cpu-moe 32 --moe-cache-mib 256 --load-mode none, -t 20, kv=q4_0",22.35,373.1,,,,12.3,5.86,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"16384, --n-cpu-moe 30 --moe-cache-mib 512 --load-mode none, -t 20, kv=q4_0",26.72,405.1,,,,12.3,6.91,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ4_XS,"16384, --n-cpu-moe 32 --moe-cache-mib 256 --load-mode none, -t 20, kv=q4_0",19.87,332.6,,,,42.3,6.19,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ4_XS,"8192, --n-cpu-moe 30 --moe-cache-mib 256 --load-mode none, -t 20, kv=q4_0",20.52,363,,,,14.3,6.92,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"16384, --n-cpu-moe 30 --moe-cache-mib 1024 --load-mode none, -t 20, kv=q4_0",31.45,412.9,,,,14.3,7.42,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"16384, --n-cpu-moe 32 --moe-cache-mib 768 --load-mode none, -t 20, kv=q4_0",28.38,391.3,,,,12.3,6.36,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"16384, --n-cpu-moe 28 --moe-cache-mib 512 --load-mode none, -t 20, kv=q4_0",28.4,356,,,,12.3,7.61,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ4_XS,"16384, --n-cpu-moe 28 --load-mode none, -t 20, kv=q4_0",28.93,381.6,,,,26.3,7.56,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ4_XS,"16384, --n-cpu-moe 29 --load-mode none, kv=q4_0",28.48,359.5,,,,12.3,7.13,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,纯文本,Qwen4 UD-IQ3_XXS,"16384, --n-cpu-moe 32 --moe-cache-mib 1024 --load-mode none, -t 20, kv=q4_0",30.65,399.1,,,,12.3,6.6,成功
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,多模态读图,Qwen4 UD-IQ3_S,"16384, --n-cpu-moe 30 --moe-cache-mib 256 --load-mode none, -t 20, kv=q4_0, vis=auto",,,4.37s,22.45,21.35,,7.51,成功（读图已核验）
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,多模态读图,Qwen4 UD-IQ3_S,"16384, --n-cpu-moe 32 --moe-cache-mib 256 --load-mode none, -t 20, kv=q4_0, vis=auto",,,3.28s,21.27,20.73,,7.6,成功（读图已核验）
+RTX 2080 Super 8GB (sm_75),llama.cpp,b13574-vulkan,多模态读图,Qwen4 UD-IQ3_S,"16384, --n-cpu-moe 32 --load-mode none, -t 20, kv=q4_0, vis=auto",,,3.19s,24.16,24.76,,7.39,成功（读图已核验）

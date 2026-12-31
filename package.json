@@ -13,7 +13,11 @@
     "gguf"
   ],
   "main": "src/main/main.js",
-  "author": "UDMAX",
+  "author": {
+    "name": "LANSW3315222",
+    "email": "LANSW3315222@users.noreply.github.com"
+  },
+  "homepage": "https://github.com/LANSW3315222/UDMAX-AI",
   "license": "MIT",
   "engines": {
     "node": ">=20"
@@ -88,10 +92,8 @@
             "x64"
           ]
         }
-      ]
-    },
-    "electronDownload": {
-      "mirror": "https://npmmirror.com/mirrors/electron/"
+      ],
+      "artifactName": "UDMAX-${version}-linux-${arch}.${ext}"
     }
   }
 }

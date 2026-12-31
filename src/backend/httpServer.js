@@ -82,7 +82,9 @@ function startPreviewServer({ port = 5173, dataDir, host } = {}) {
 
   return new Promise((resolve) => {
     server.listen(port, bindHost, () => {
-      resolve({ server, core, url: `http://${bindHost}:${port}` });
+      const addr = server.address();
+      const boundPort = addr && typeof addr === 'object' ? addr.port : port;
+      resolve({ server, core, url: `http://${bindHost}:${boundPort}` });
     });
   });
 }

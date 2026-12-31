@@ -16,9 +16,20 @@ UDMAX 是一款面向本地大模型推理的聚合管理与启动平台，将 *
 
 ## 界面预览
 
+![UDMAX 启动器主界面](docs/screenshots/launcher-main.png)
+
+*图：启动器「运行控制台」主界面（示例双卡环境 RTX 3080 Ti Laptop 16GB + RTX 2080 Super 8GB，模型与路径为演示数据）。*
+
+<details>
+<summary>查看上下文方案选择弹窗预览</summary>
+
 ![llama.cpp 上下文方案选择](docs/screenshots/context-plan-llamacpp.png)
 
 ![Strata 上下文方案选择](docs/screenshots/context-plan-strata.png)
+
+</details>
+
+实测性能与显卡兼容矩阵见 [模型 · 引擎 · 显卡实测报告](docs/BENCHMARKS.md)。
 
 ## 支持的引擎
 
@@ -30,6 +41,15 @@ UDMAX 是一款面向本地大模型推理的聚合管理与启动平台，将 *
 | Basalt | `.basalt` | NVFP4 / INT8 KV，覆盖 RTX 20（本地编译）/ 30 / 40 / 50 系 | [jesdga95/basalt](https://github.com/jesdga95/basalt) |
 
 > 第三方引擎二进制与模型权重不包含在本仓库中，其版权归各自作者并受各自许可证约束，详见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
+
+## 下载与发布包
+
+预编译客户端与测速报告归档发布在 GitHub Releases：
+**https://github.com/LANSW3315222/UDMAX-AI/releases/latest**
+
+- Windows：`UDMAX-Setup-*.exe`（安装版）与 `UDMAX-Portable-*.exe`（便携版）
+- Linux：`*.AppImage`（直接运行）与 `*.deb`（Debian/Ubuntu 安装包）
+- 测速报告附件：`UDMAX-Benchmarks-*.zip`（精简报告 `BENCHMARKS.md` + 完整清洗明细 CSV）与 `SHA256SUMS.txt`
 
 ## 快速开始
 

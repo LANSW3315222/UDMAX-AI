@@ -33,7 +33,20 @@ jobs:
       - run: npm ci
       - run: npm test
       - name: Build Linux AppImage and deb
-        run: npm run dist:linux
+        run: npm run dist:linux 2>&1 | tee build.log
+      - name: Collect failure log for diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cp build.log diag.log || echo "no build.log" > diag.log
+          git checkout --orphan diag-tmp
+          git rm -rf . >/dev/null 2>&1 || true
+          mv diag.log failure-log.txt
+          git add failure-log.txt
+          git commit -m "Linux build failure log"
+          git push --force origin HEAD:refs/heads/diag-build-logs-linux
       - name: Collect Linux artifacts
         run: |
           mkdir -p release-bundle
@@ -56,7 +69,21 @@ jobs:
       - run: npm ci
       - run: npm test
       - name: Build Windows NSIS installer and portable exe
-        run: npm run dist
+        shell: bash
+        run: npm run dist 2>&1 | tee build.log
+      - name: Collect failure log for diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cp build.log diag.log || echo "no build.log" > diag.log
+          git checkout --orphan diag-tmp
+          git rm -rf . >/dev/null 2>&1 || true
+          mv diag.log failure-log.txt
+          git add failure-log.txt
+          git commit -m "Windows build failure log"
+          git push --force origin HEAD:refs/heads/diag-build-logs-windows
       - name: Collect Windows artifacts
         shell: bash
         run: |

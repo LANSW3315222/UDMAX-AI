@@ -6,7 +6,7 @@ build/
 
 # Local test / verification artifacts
 .tmp-*/
-screenshots/
+/screenshots/
 test-results/
 
 # Logs and local runtime state

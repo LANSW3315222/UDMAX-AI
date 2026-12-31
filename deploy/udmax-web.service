@@ -1,0 +1,25 @@
+# Systemd service template for UDMAX Web HTTP mode (Linux).
+# Replace __USER__ and __INSTALL_DIR__ before installing:
+#   sudo cp deploy/udmax-web.service /etc/systemd/system/udmax-web.service
+#   sudo systemctl daemon-reload && sudo systemctl enable --now udmax-web
+
+[Unit]
+Description=UDMAX Multi-Engine Inference Manager (Web Mode)
+After=network.target
+
+[Service]
+Type=simple
+User=__USER__
+Group=__USER__
+WorkingDirectory=__INSTALL_DIR__
+Environment=HOST=127.0.0.1
+Environment=PORT=5173
+Environment=UDMAX_DATA_DIR=/home/__USER__/.local/share/udmax
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/node src/backend/httpServer.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

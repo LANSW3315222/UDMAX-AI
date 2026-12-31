@@ -1,0 +1,97 @@
+{
+  "name": "udmax-launcher",
+  "version": "2.5.3",
+  "description": "UDMAX 本地多引擎聚合推理平台（Seppia / llama.cpp / Strata / Basalt），支持 Electron 桌面端与无头 Web 模式",
+  "keywords": [
+    "llm",
+    "inference",
+    "llama.cpp",
+    "seppia",
+    "strata",
+    "basalt",
+    "electron",
+    "gguf"
+  ],
+  "main": "src/main/main.js",
+  "author": "UDMAX",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "electron .",
+    "preview": "node src/backend/httpServer.js",
+    "start:web": "node src/backend/httpServer.js",
+    "test": "node --test tests/*.test.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis portable",
+    "dist:linux": "electron-builder --linux AppImage deb"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.udmax.launcher",
+    "productName": "UDMAX",
+    "directories": {
+      "output": "dist",
+      "buildResources": "src/assets"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "src/assets/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "UDMAX",
+      "artifactName": "UDMAX-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "UDMAX-Portable-${version}.${ext}"
+    },
+    "linux": {
+      "icon": "src/assets/icon.png",
+      "category": "Utility",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "electronDownload": {
+      "mirror": "https://npmmirror.com/mirrors/electron/"
+    }
+  }
+}

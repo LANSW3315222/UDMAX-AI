@@ -1,5 +1,7 @@
 # UDMAX — 本地多引擎聚合推理平台
 
+**简体中文** | [English](./README.en.md)
+
 UDMAX 是一款面向本地大模型推理的聚合管理与启动平台，将 **Seppia、llama.cpp、Strata、Basalt** 四套推理引擎统一到一个界面与后端服务中。支持 **Electron 桌面客户端** 与 **纯 Node 无头 Web 模式**（无需桌面环境，适合 GPU 服务器）。
 
 支持 Windows 10/11 与 Ubuntu 22.04 / 24.04（Linux 其他发行版亦可尝试）。
@@ -155,7 +157,7 @@ docs/                 # 部署文档与界面截图
 ## 开发与测试
 
 ```bash
-npm test          # 运行全部单元测试（node --test tests/*.test.js）
+npm test          # 运行全部单元测试（由 scripts/run-tests.js 跨平台收集）
 npm run preview   # 以纯后端 Web 模式本地启动
 ```
 

@@ -2987,7 +2987,7 @@ function renderSettingsPage() {
           </div>
           <div class="field">
             <label class="field-label"><span>GitHub 首选镜像前缀 (可选)</span></label>
-            <input class="input mono" data-net="githubMirror" value="${esc(net.githubMirror || '')}" placeholder="如 https://ghproxy.net/"/>
+            <input class="input mono" data-net="githubMirror" value="${esc(net.githubMirror || '')}" placeholder="留空自动择优（内置 ghproxy.vip 等镜像池）"/>
           </div>
           <div class="field">
             <label class="field-label"><span>停滞切换超时 (秒)</span></label>
@@ -2995,7 +2995,7 @@ function renderSettingsPage() {
           </div>
           <div class="field full">
             <label class="field-label"><span>自定义 GitHub 备用镜像池 (多个用逗号分隔)</span><span class="field-hint">会与内置镜像池一起自动测速择优</span></label>
-            <input class="input mono" data-net="githubMirrors" value="${esc(net.githubMirrors || '')}" placeholder="如 https://ghproxy.net/, https://ghfile.geekertao.top/"/>
+            <input class="input mono" data-net="githubMirrors" value="${esc(net.githubMirrors || '')}" placeholder="如 https://ghproxy.vip/, https://ghproxy.net/"/>
           </div>
           <div class="flex" style="grid-column:1/-1;gap:10px;align-items:center">
             <button class="btn btn-primary btn-sm" type="button" data-action="test-mirrors">一键测速并优选镜像</button>
@@ -3008,7 +3008,7 @@ function renderSettingsPage() {
           </div>
           <div class="toggle-row" style="grid-column:1/-1">
             <div class="flex between" style="width:100%">
-              <div><div class="toggle-label">自动切换镜像 / 直连下载（推荐开启）</div><div class="toggle-desc">下载前并行测速择优；当连接卡住、低于 32KB/s 或停滞超时（默认20秒）自动换备用镜像、代理或网络直连，支持断点续传</div></div>
+              <div><div class="toggle-label">自动切换镜像 / 直连下载（推荐开启）</div><div class="toggle-desc">下载前并行测速择优，自动过滤返回网页的无效镜像并拉黑近期失败线路；连接卡住或停滞超时（默认20秒）自动切换镜像、代理或直连，断点续传（模型跨平台切源时自动校验防串包）</div></div>
               <label class="switch"><input type="checkbox" data-net-bool="autoMirrorSwitch" ${net.autoMirrorSwitch !== false ? 'checked' : ''}/><span class="slider"></span></label>
             </div>
           </div>
@@ -3072,7 +3072,7 @@ document.addEventListener('click', async (e) => {
         const oldText = el.textContent;
         el.textContent = '正在并行测速（约10秒）...';
         const box = document.getElementById('mirrorTestResults');
-        if (box) box.innerHTML = '<div class="field-hint mt8">正在对各镜像与直连线路进行真实 2MB 下载测速...</div>';
+        if (box) box.innerHTML = '<div class="field-hint mt8">正在对各镜像与直连线路进行真实下载测速（自动排除返回网页的假可用镜像）...</div>';
         try {
           const results = await bridge.invoke('network.testMirrors', { timeoutMs: 10000 });
           const best = results.find(r => r.ok && r.mirror) || results.find(r => r.ok);

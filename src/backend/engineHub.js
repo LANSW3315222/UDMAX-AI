@@ -322,7 +322,8 @@ class EngineHub {
 
   async fetchShaMap(adapter, tag, checksumAsset) {
     if (!checksumAsset) return {};
-    const sumsUrl = this.mirrorUrl(checksumAsset.url || `https://github.com/${adapter.repo}/releases/download/${tag}/${checksumAsset.name}`);
+    // Pass canonical URL so downloadFile races and fails over across the full mirror pool.
+    const sumsUrl = checksumAsset.url || `https://github.com/${adapter.repo}/releases/download/${tag}/${checksumAsset.name}`;
     const tmp = path.join(os.tmpdir(), `udmax-sums-${Date.now()}.txt`);
     const r = await downloadFile({ url: sumsUrl, dest: tmp, config: this.store.get() });
     const map = {};
@@ -416,7 +417,7 @@ class EngineHub {
       const expectedSha = shaMap[a.name] || '';
       this.log(id, 2, `开始下载 ${a.name}`);
       const dl = await downloadFile({
-        url: this.mirrorUrl(a.url),
+        url: a.url,
         dest,
         expectedSize: a.size || 0,
         expectedSha256: expectedSha,
@@ -809,6 +810,8 @@ class EngineHub {
       }
       const uvExe = await this.ensureUvTool(ecfg.installDir);
       const env = { ...process.env, UV_NO_PROGRESS: '1' };
+      env.UV_HTTP_TIMEOUT = env.UV_HTTP_TIMEOUT || '60';
+      env.UV_HTTP_RETRIES = env.UV_HTTP_RETRIES || '5';
       if (process.platform !== 'win32') env.UV_PYTHON_PREFERENCE = env.UV_PYTHON_PREFERENCE || 'system';
       const mirror = this.store.get().network.pypiMirror;
       if (mirror) {

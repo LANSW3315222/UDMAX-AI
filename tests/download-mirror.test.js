@@ -152,3 +152,76 @@ test('downloadFile stall watchdog switches from hung source to working fallback 
     assert.ok(Date.now() - t0 < 5000, 'abort should not wait for stall timeout');
   });
 });
+
+test('builtin mirror pool is updated and fallbackUrls inherit correct host groups', () => {
+  const { DEFAULT_GITHUB_MIRRORS } = require('../src/backend/download');
+  assert.equal(DEFAULT_GITHUB_MIRRORS[0], 'https://ghproxy.vip/');
+  assert.ok(!DEFAULT_GITHUB_MIRRORS.some(m => m.includes('ghfile.geekertao.top')));
+  const modelUrl = 'https://modelscope.cn/models/org/m/resolve/master/a.gguf';
+  const fb = buildUrlCandidates(modelUrl, { network: { modelSource: 'modelscope' } }, [
+    'https://hf-mirror.com/org/m/resolve/main/a.gguf',
+    'https://huggingface.co/org/m/resolve/main/a.gguf'
+  ]);
+  assert.equal(fb[1].group, 'hf');
+  assert.equal(fb[1].isMirror, true);
+  assert.equal(fb[2].group, 'hf');
+  assert.equal(fb[2].isMirror, false);
+});
+
+test('downloadFile rejects HTTP 200 HTML mirror landing pages and resumes safely', async (t) => {
+  const htmlPage = Buffer.from('<!doctype html><html><body>mirror landing page</body></html>');
+  const server = http.createServer((req, res) => {
+    if (req.url === '/trap') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Length': htmlPage.length });
+      return res.end(htmlPage);
+    }
+    if (req.url === '/range200') {
+      // Ignores Range header and always serves full file from byte 0 (HTTP 200)
+      res.writeHead(200, { 'Content-Type': 'application/octet-stream', 'Content-Length': TOTAL });
+      return res.end(PAYLOAD);
+    }
+    if (req.url === '/ok') {
+      const range = req.headers.range;
+      if (range) {
+        const start = Number((range.match(/bytes=(\d+)-/) || [0, 0])[1]);
+        if (start >= TOTAL) { res.writeHead(416); return res.end(); }
+        res.writeHead(206, { 'Content-Type': 'application/octet-stream', 'Content-Length': TOTAL - start });
+        return res.end(PAYLOAD.subarray(start));
+      }
+      res.writeHead(200, { 'Content-Type': 'application/octet-stream', 'Content-Length': TOTAL });
+      return res.end(PAYLOAD);
+    }
+    res.writeHead(404); res.end();
+  });
+  const sockets = new Set();
+  server.on('connection', (s) => { sockets.add(s); s.on('close', () => sockets.delete(s)); });
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  t.after(() => { for (const s of sockets) s.destroy(); server.close(); });
+  const dir = makeTmpDir('udmax-dl-html-');
+  t.after(() => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch (_) {} });
+
+  await t.test('HTML 200 mirror is rejected and never written to final dest', async () => {
+    const dest = path.join(dir, 'safe.gguf');
+    const r = await downloadFile({
+      url: base + '/trap', fallbackUrls: [base + '/ok'], dest,
+      expectedSize: TOTAL, expectedSha256: PAYLOAD_SHA, skipProbe: true,
+      stallTimeoutMs: 3000, config: { network: { useSystemProxy: false } }
+    });
+    assert.equal(r.ok, true, r.error);
+    assert.equal(r.usedUrl, base + '/ok');
+    assert.equal(sha256(fs.readFileSync(dest)), PAYLOAD_SHA);
+  });
+
+  await t.test('Range ignored (HTTP 200 on resume) restarts from zero without corrupting file', async () => {
+    const dest = path.join(dir, 'range200.gguf');
+    fs.writeFileSync(dest + '.part', Buffer.alloc(100000, 0xff)); // garbage partial bytes
+    const r = await downloadFile({
+      url: base + '/range200', dest, expectedSize: TOTAL, expectedSha256: PAYLOAD_SHA, skipProbe: true,
+      stallTimeoutMs: 5000, config: { network: { useSystemProxy: false } }
+    });
+    assert.equal(r.ok, true, r.error);
+    assert.equal(sha256(fs.readFileSync(dest)), PAYLOAD_SHA);
+    assert.equal(fs.existsSync(dest + '.part.meta'), false);
+  });
+});

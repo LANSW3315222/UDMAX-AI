@@ -191,14 +191,14 @@ class EnvManager {
         const cleanTag = tag.startsWith('v') || tag === 'latest' ? tag : `v${tag}`;
         downloadUrl = `https://github.com/${REPO}/releases/${tag === 'latest' ? 'latest/download' : 'download/' + cleanTag}/${assetName}`;
       }
-      const realUrl = buildProxiedGithubUrl(downloadUrl, cfg.network.githubMirror);
-      this.log(2, `下载地址: ${realUrl}`);
+      const realUrl = downloadUrl;
+      this.log(2, `下载地址（自动择优镜像/直连）: ${realUrl}`);
 
       // SHA256SUMS for integrity check
       try {
         const sumsTag = tag === 'latest' ? (await this.latestTagSafe()) : tag;
         if (sumsTag && sumsTag !== 'latest') {
-          const sumsUrl = buildProxiedGithubUrl(`https://github.com/${REPO}/releases/download/${sumsTag}/SHA256SUMS.txt`, cfg.network.githubMirror);
+          const sumsUrl = `https://github.com/${REPO}/releases/download/${sumsTag}/SHA256SUMS.txt`;
           const tmpSums = path.join(os.tmpdir(), `seppia-sha256-${Date.now()}.txt`);
           const sdl = await downloadFile({ url: sumsUrl, dest: tmpSums, config: cfg, signal });
           if (sdl.ok) {

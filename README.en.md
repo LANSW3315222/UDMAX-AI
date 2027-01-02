@@ -14,7 +14,7 @@ Supported on Windows 10/11 and Ubuntu 22.04 / 24.04 (other Linux distributions m
 - **One-click diagnostics & auto-repair (Launch Doctor)**: Startup failure log diagnosis, port conflict resolution, context/KV VRAM relief, Strata component and profile matching repair, and parameter compatibility checks.
 - **Deep Strata ecosystem integration**: Model family and quantization auto-routing, engine build variant selection, batch component installation, local engine package import, and signature verification source configuration.
 - **Built-in chat playground & runtime monitoring**: Real-time status and VRAM monitoring, service log viewer, and OpenAI-compatible endpoint benchmarking (TTFT / tok/s).
-- **Network acceleration & mirrors**: GitHub proxy mirrors, ModelScope model hub, PyPI mirrors, HTTP proxy, and GitHub / Hugging Face tokens (tokens are only sent to their official domains or configured mirrors).
+- **Network acceleration & mirrors**: Curated GitHub mirror pool (custom primary/backup mirrors supported) with parallel speed probing, automatic rejection of HTML landing pages disguised as files, and cooldown on failing routes; multi-source model downloads (ModelScope / hf-mirror) with safe cross-source resume, PyPI mirrors, HTTP proxy, and GitHub / Hugging Face tokens (tokens are only sent to their official domains or configured mirrors).
 
 ## Screenshots
 

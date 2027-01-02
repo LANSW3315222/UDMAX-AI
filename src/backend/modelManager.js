@@ -843,10 +843,15 @@ class ModelManager {
       if (state.logs.length > 80) state.logs.splice(0, state.logs.length - 80);
     };
     const tryDownloadFrom = async (srcKind, file, fileIdx, dest) => {
+      const allSources = ['modelscope', 'hf-mirror', 'huggingface'];
+      const ordered = [srcKind, ...allSources.filter(s => s !== srcKind)];
       const url = srcKind === 'direct' ? file.url : this.downloadUrlFor(srcKind, state.repo, file.path);
+      // Hand fallback source URLs to downloadFile directly so probing/failover happens in one pass
+      // instead of waiting for the primary source to exhaust every retry first.
+      const fallbackUrls = srcKind === 'direct' ? [] : ordered.slice(1).map(s => this.downloadUrlFor(s, state.repo, file.path));
       state.activeSource = srcKind;
       return downloadFile({
-        url, dest, expectedSize: file.size || 0, config: this.store.get(),
+        url, dest, fallbackUrls, expectedSize: file.size || 0, config: this.store.get(),
         signal: state.controller.signal, label: file.path,
         onProgress: (p) => {
           state._fileProg[fileIdx] = { receivedBytes: p.receivedBytes || 0, totalBytes: file.size || p.totalBytes || 0, speedBps: p.speedBps || 0 };
@@ -859,6 +864,13 @@ class ModelManager {
           }
         }
       });
+    };
+    const sourceForUrl = (usedUrl, repo, filePath) => {
+      if (!usedUrl) return '';
+      for (const s of ['modelscope', 'hf-mirror', 'huggingface']) {
+        if (this.downloadUrlFor(s, repo, filePath) === usedUrl) return s;
+      }
+      return '';
     };
 
     try {
@@ -879,8 +891,10 @@ class ModelManager {
           if (state.controller.signal.aborted) return;
           let ok = r.ok;
           if (ok && primarySrc !== 'direct') {
-            state.source = primarySrc;
-            if (r.attempts > 1) pushLog(`已通过自动择优线路完成: ${file.path}`);
+            const wonSrc = sourceForUrl(r.usedUrl, state.repo, file.path) || primarySrc;
+            state.source = wonSrc;
+            if (wonSrc !== primarySrc) pushLog(`主源较慢或不可用，自动择优改用 ${wonSrc} 源完成: ${file.path}（后续文件优先该源）`);
+            else if (r.attempts > 1) pushLog(`已通过自动择优线路完成: ${file.path}`);
           }
           if (!ok && !state.direct) {
             pushLog(`主源 ${primarySrc} 下载失败或停滞 (${file.path})，自动切换备用源...`);

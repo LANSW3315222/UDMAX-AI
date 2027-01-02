@@ -5,7 +5,7 @@ const path = require('path');
 const os = require('os');
 const crypto = require('crypto');
 const { execWithOpts } = require('./engines/common');
-const { fetchText, downloadFile, getRedirectFinalUrl, buildProxiedGithubUrl } = require('./download');
+const { fetchText, downloadFile, getRedirectFinalUrl, buildProxiedGithubUrl, DEFAULT_GITHUB_MIRRORS } = require('./download');
 
 const DEFAULT_FEED_URL = 'https://github.com/Niko1221/Strata/releases/latest/download/strata-feed.json';
 const GITHUB_RELEASES_PREFIX = 'https://github.com/Niko1221/Strata/releases/download/';
@@ -638,7 +638,7 @@ async function loadFeedBundle({ exePath, store, config = {}, force = false, emit
   const file = path.join(dir, 'strata-feed.json');
   emit({ stage: 'feed', percent: 0, message: '正在获取 Strata 官方签名源清单 (strata-feed.json)...' });
   let r = await fetchText(DEFAULT_FEED_URL, config, 35000);
-  if (!r.ok) r = await fetchText(buildProxiedGithubUrl(DEFAULT_FEED_URL, (config.network && config.network.githubMirror) || 'https://gh-proxy.com/'), config, 35000);
+  if (!r.ok) r = await fetchText(buildProxiedGithubUrl(DEFAULT_FEED_URL, (config.network && config.network.githubMirror) || DEFAULT_GITHUB_MIRRORS[0]), config, 35000);
   if (!r.ok) {
     if (fs.existsSync(file)) {
       try {
@@ -949,13 +949,13 @@ async function ensureStrataEngine({ exePath, route, store, hw, config = {}, emit
     })
   });
   if (!dl.ok && !dl.cancelled) {
-    const mirror = (config.network && config.network.githubMirror) || 'https://gh-proxy.com/';
+    const mirror = (config.network && config.network.githubMirror) || DEFAULT_GITHUB_MIRRORS[0];
     const mUrl = buildProxiedGithubUrl(url, mirror);
     if (mUrl !== url) {
-      emit({ stage: 'download', percent: 0, sizeGB, version: pkg.version, message: `直连下载受阻，改用镜像重试 ${route.component}...` });
+      emit({ stage: 'download', percent: 0, sizeGB, version: pkg.version, message: `直连下载受阻，改用优选镜像重试 ${route.component}...` });
       dl = await downloadFile({
         url: mUrl, dest, expectedSize: pkg.size || 0, expectedSha256: pkg.sha256 || '',
-        config: { ...config, network: { ...(config.network || {}), proxyUrl: '' } },
+        config: { ...config, network: { ...(config.network || {}), githubMirror: mirror } },
         signal, label: route.component,
         onProgress: (p) => emit({ stage: 'download', percent: p.percent, speedMBs: p.speedMBs, sizeGB, version: pkg.version, message: `镜像下载 ${route.component}: ${p.percent}%` })
       });

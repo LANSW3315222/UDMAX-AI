@@ -8,12 +8,15 @@ const { spawn, execFile } = require('child_process');
 const UA = 'UDMAX/1.0';
 
 // Built-in GitHub release/download mirror prefixes (ordered; auto-probed for real throughput).
-// ghfile.geekertao.top removed (returns HTTP 429 / SSL timeouts); ghproxy.vip verified with Range 206 support.
+// Original pool entries (ghproxy.net, gh-proxy.com, ghfile.geekertao.top) are kept alongside newer fast
+// mirrors: dead/limited ones are filtered out by real-download probing and cooldown automatically,
+// and become usable again when the user enables a VPN/proxy.
 const DEFAULT_GITHUB_MIRRORS = [
   'https://ghproxy.vip/',
   'https://ghproxy.xyz/',
   'https://ghproxy.net/',
-  'https://gh-proxy.com/'
+  'https://gh-proxy.com/',
+  'https://ghfile.geekertao.top/'
 ];
 
 // Remember the fastest working route per host group so subsequent files skip probing.
@@ -51,6 +54,25 @@ function getCurlPath() {
 let cachedSystemProxy = null;
 let cachedProxyAt = 0;
 
+function readGnomeProxy() {
+  const runGsettings = (args) => new Promise((resolve) => {
+    execFile('gsettings', args, { timeout: 1500, windowsHide: true }, (err, stdout) => {
+      resolve(err || !stdout ? '' : String(stdout).trim().replace(/^'|'$/g, ''));
+    });
+  });
+  return (async () => {
+    const mode = await runGsettings(['get', 'org.gnome.system.proxy', 'mode']);
+    if (mode !== 'manual') return '';
+    const host = await runGsettings(['get', 'org.gnome.system.proxy.http', 'host']);
+    const port = Number(await runGsettings(['get', 'org.gnome.system.proxy.http', 'port'])) || 0;
+    if (host && port > 0) return `http://${host}:${port}`;
+    const sHost = await runGsettings(['get', 'org.gnome.system.proxy.socks', 'host']);
+    const sPort = Number(await runGsettings(['get', 'org.gnome.system.proxy.socks', 'port'])) || 0;
+    if (sHost && sPort > 0) return `socks5h://${sHost}:${sPort}`;
+    return '';
+  })();
+}
+
 async function detectSystemProxy(config) {
   const net = (config && config.network) || {};
   if (net.proxyUrl && net.proxyUrl.trim()) return net.proxyUrl.trim();
@@ -59,19 +81,25 @@ async function detectSystemProxy(config) {
   if (process.env.https_proxy) return process.env.https_proxy;
   if (process.env.HTTP_PROXY) return process.env.HTTP_PROXY;
   if (process.env.http_proxy) return process.env.http_proxy;
-  if (process.platform !== 'win32') return '';
+  if (process.env.ALL_PROXY) return process.env.ALL_PROXY;
+  if (process.env.all_proxy) return process.env.all_proxy;
   if (cachedSystemProxy !== null && Date.now() - cachedProxyAt < 60000) return cachedSystemProxy;
-  return new Promise((resolve) => {
-    execFile('powershell.exe', ['-NoProfile', '-Command',
-      "$p=Get-ItemProperty 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings'; if($p.ProxyEnable -eq 1 -and $p.ProxyServer){$p.ProxyServer}"],
-      { windowsHide: true, timeout: 5000 }, (err, stdout) => {
-        const val = (!err && stdout) ? stdout.trim() : '';
-        const proxy = val ? (val.startsWith('http') ? val : `http://${val}`) : '';
-        cachedSystemProxy = proxy;
-        cachedProxyAt = Date.now();
-        resolve(proxy);
-      });
-  });
+  let proxy = '';
+  if (process.platform === 'win32') {
+    proxy = await new Promise((resolve) => {
+      execFile('powershell.exe', ['-NoProfile', '-Command',
+        "$p=Get-ItemProperty 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings'; if($p.ProxyEnable -eq 1 -and $p.ProxyServer){$p.ProxyServer}"],
+        { windowsHide: true, timeout: 5000 }, (err, stdout) => {
+          const val = (!err && stdout) ? stdout.trim() : '';
+          resolve(val ? (val.startsWith('http') ? val : `http://${val}`) : '');
+        });
+    });
+  } else if (process.platform === 'linux') {
+    proxy = await readGnomeProxy();
+  }
+  cachedSystemProxy = proxy;
+  cachedProxyAt = Date.now();
+  return proxy;
 }
 
 function normalizeMirrorPrefix(prefix) {
@@ -128,6 +156,10 @@ function isGithubDirectHost(hostname) {
   return h === 'github.com' || h === 'www.github.com' || h === 'raw.githubusercontent.com';
 }
 
+function isGithubApiHost(hostname) {
+  return String(hostname || '').toLowerCase() === 'api.github.com';
+}
+
 function urlHostname(url) {
   try { return new URL(url).hostname.toLowerCase(); } catch (_) { return ''; }
 }
@@ -178,6 +210,7 @@ function isAutoMirrorEnabled(config) {
  * plus caller-provided fallbackUrls). Each item: { url, routeKey, group, isMirror, label }.
  */
 function buildUrlCandidates(url, config = {}, fallbackUrls = []) {
+  const net = (config && config.network) || {};
   const auto = isAutoMirrorEnabled(config);
   const canonical = extractCanonicalGithubUrl(url);
   const canonicalHost = urlHostname(canonical);
@@ -188,17 +221,24 @@ function buildUrlCandidates(url, config = {}, fallbackUrls = []) {
     if (!/^https?:\/\//i.test(u)) return;
     if (!out.some(x => x.url === u)) out.push({ url: u, routeKey, group: grp, isMirror: Boolean(isMirror), label });
   };
-  const groupOfHost = (h) => isGithubDirectHost(h) ? 'github' : (h === 'huggingface.co' || h === 'hf-mirror.com') ? 'hf' : 'other';
+  const groupOfHost = (h) => (isGithubDirectHost(h) || isGithubApiHost(h)) ? 'github' : (h === 'huggingface.co' || h === 'hf-mirror.com') ? 'hf' : 'other';
 
-  if (group === 'github') {
-    if (auto) {
-      const prefixes = getGithubMirrorPrefixes(config);
-      for (const p of prefixes) {
-        const hostLabel = (() => { try { return new URL(p).hostname; } catch (_) { return p; } })();
-        push(buildProxiedGithubUrl(canonical, p), p, true, `GitHub镜像 ${hostLabel}`);
-      }
+  if (isGithubApiHost(canonicalHost)) {
+    // api.github.com is never wrapped in file-download mirror prefixes; always query official API.
+    push(canonical, 'direct', false, 'GitHub官方API', 'github');
+  } else if (group === 'github') {
+    // Official original GitHub URL is ALWAYS kept in the candidate pool (works with VPN TUN, proxy or direct).
+    // Custom user-preferred mirror (if explicitly configured) stays first, official right after it.
+    const prefixes = auto ? getGithubMirrorPrefixes(config) : [];
+    const pushOfficial = () => push(canonical, 'direct', false, 'GitHub官方原地址');
+    const hasCustomPreferred = parseMirrorList(net.githubMirror).length > 0;
+    if (!hasCustomPreferred) pushOfficial();
+    for (const p of prefixes) {
+      const hostLabel = (() => { try { return new URL(p).hostname; } catch (_) { return p; } })();
+      push(buildProxiedGithubUrl(canonical, p), p, true, `GitHub镜像 ${hostLabel}`);
+      if (hasCustomPreferred && prefixes[0] === p) pushOfficial();
     }
-    push(canonical, 'direct', false, 'GitHub直连');
+    pushOfficial();
   } else if (group === 'hf') {
     const isMirrorUrl = canonicalHost === 'hf-mirror.com';
     const hfOfficial = canonical.replace(/^https?:\/\/hf-mirror\.com/i, 'https://huggingface.co');
@@ -246,9 +286,12 @@ async function buildAttemptPlan(url, config, fallbackUrls = []) {
 
   for (const entry of entries) {
     if (entry.group === 'github' && entry.isMirror) {
+      // Mirrors are domestic accelerators: try direct first, then configured proxies as backup.
       pushAttempt(entry, '');
       if (explicit) pushAttempt(entry, explicit);
+      if (sysProxy && sysProxy !== explicit) pushAttempt(entry, sysProxy);
     } else if (entry.group === 'github' || (entry.group === 'hf' && !entry.isMirror)) {
+      // Official GitHub / HF origin: prefer configured/system proxy (VPN), always keep direct (TUN VPN) too.
       if (explicit) pushAttempt(entry, explicit);
       if (sysProxy && sysProxy !== explicit) pushAttempt(entry, sysProxy);
       pushAttempt(entry, '');
@@ -257,9 +300,9 @@ async function buildAttemptPlan(url, config, fallbackUrls = []) {
       if (explicit) pushAttempt(entry, explicit);
       else if (sysProxy) pushAttempt(entry, sysProxy);
     } else {
-      pushAttempt(entry, '');
       if (explicit) pushAttempt(entry, explicit);
-      else if (sysProxy) pushAttempt(entry, sysProxy);
+      if (sysProxy && sysProxy !== explicit) pushAttempt(entry, sysProxy);
+      pushAttempt(entry, '');
     }
   }
 
@@ -361,18 +404,27 @@ function probeUrl(candidateUrl, proxy, config, { timeoutMs = 6500, rangeBytes = 
 /**
  * Parallel race among top candidates to find a working, fast route (typically <7s total).
  */
-async function raceAttempts(attempts, config, { timeoutMs = 6500, rangeBytes = 1048576, minGoodBps = 98304, signal, maxRacers = 6, onProgress, label = '' } = {}) {
+async function raceAttempts(attempts, config, { timeoutMs = 6500, rangeBytes = 1048576, minGoodBps = 98304, signal, maxRacers = 8, onProgress, label = '' } = {}) {
   if (attempts.length <= 1) return attempts.map((_, i) => i);
 
   const racerIdx = [];
+  const hasIdx = (i) => racerIdx.includes(i);
+  // 1) Reserve slots for official GitHub origin so mirrors never crowd it out:
+  //    - official via proxy (HTTP/SOCKS VPN proxy)
+  //    - official without proxy (direct network or TUN/global VPN transparent routing)
+  const officialProxyIdx = attempts.findIndex(a => !a.isMirror && a.proxy);
+  const officialDirectIdx = attempts.findIndex(a => !a.isMirror && !a.proxy);
+  if (officialProxyIdx >= 0) racerIdx.push(officialProxyIdx);
+  if (officialDirectIdx >= 0 && !hasIdx(officialDirectIdx)) racerIdx.push(officialDirectIdx);
+  // 2) Fill remaining racer slots with distinct mirror/other URLs.
   for (let i = 0; i < attempts.length && racerIdx.length < maxRacers; i++) {
-    if (!racerIdx.some(j => attempts[j].url === attempts[i].url)) racerIdx.push(i);
+    if (!hasIdx(i) && !racerIdx.some(j => attempts[j].url === attempts[i].url)) racerIdx.push(i);
   }
-  for (let i = 1; i < attempts.length && racerIdx.length < maxRacers + 2; i++) {
-    if (!racerIdx.includes(i) && !attempts[i].isMirror && attempts[i].proxy !== '') racerIdx.push(i);
+  for (let i = 0; i < attempts.length && racerIdx.length < maxRacers + 2; i++) {
+    if (!hasIdx(i)) racerIdx.push(i);
   }
 
-  if (onProgress) onProgress({ label, url: attempts[0].url, receivedBytes: 0, totalBytes: 0, percent: 0, speedBps: 0, speedMBs: 0, statusMessage: `正在并行测速 ${racerIdx.length} 条候选线路...` });
+  if (onProgress) onProgress({ label, url: attempts[0].url, receivedBytes: 0, totalBytes: 0, percent: 0, speedBps: 0, speedMBs: 0, statusMessage: `正在并行测速 ${racerIdx.length} 条候选线路（含官方原地址）...` });
 
   const results = await Promise.all(racerIdx.map(async (idx, order) => {
     const a = attempts[idx];
@@ -392,14 +444,27 @@ async function raceAttempts(attempts, config, { timeoutMs = 6500, rangeBytes = 1
   const slow = sortBySpeed(results.filter(x => x.r.ok && x.r.speedBps < minGoodBps));
 
   const chosen = [...fast, ...slow].map(x => x.idx);
+  // Official origin attempts go right after chosen routes so sequential fallback reaches them early.
   const rest = attempts.map((_, i) => i).filter(i => !chosen.includes(i));
+  rest.sort((a, b) => Number(attempts[b].isMirror) - Number(attempts[a].isMirror));
   return [...chosen, ...rest];
 }
 
 async function fetchWithCandidates(url, config, timeoutMs, kind = 'json') {
   const plan = await buildAttemptPlan(url, config, []);
   const maxTimeSec = Math.min(Math.ceil(timeoutMs / 1000), 15);
-  const tryList = plan.slice(0, 8);
+  // Always include official origin attempts in the probe window (never crowded out by mirror list).
+  const official = plan.filter(a => !a.isMirror).slice(0, 3);
+  const mirrors = plan.filter(a => a.isMirror).slice(0, 5);
+  const others = plan.filter(a => a.isMirror && !mirrors.includes(a)).slice(0, 2);
+  const tryList = [];
+  for (const a of [...official.slice(0, 1), ...mirrors.slice(0, 2), ...official.slice(1), ...mirrors.slice(2), ...others]) {
+    if (!tryList.includes(a)) tryList.push(a);
+  }
+  for (const a of plan) {
+    if (tryList.length >= 10) break;
+    if (!tryList.includes(a)) tryList.push(a);
+  }
   let lastErr = '';
   for (const att of tryList) {
     const args = [
@@ -671,7 +736,7 @@ async function downloadFile({
 
   if (signal && signal.aborted) return { ok: false, cancelled: true, error: '下载已取消', partPath };
 
-  const maxAttempts = Math.min(order.length, 10);
+  const maxAttempts = Math.min(order.length, 16);
   let lastError = '';
   const triedSummary = [];
 

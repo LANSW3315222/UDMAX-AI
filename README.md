@@ -14,7 +14,7 @@ UDMAX 是一款面向本地大模型推理的聚合管理与启动平台，将 *
 - **一键自检与自动修复（Launch Doctor）**：启动失败日志诊断、端口冲突换端口、上下文/KV 显存减压、Strata 组件与档位匹配修复、参数兼容性检查。
 - **Strata 生态深度集成**：模型族与量化自动路由、引擎构建版本选择、组件批量安装、本地引擎包导入与签名校验源配置。
 - **内置对话测试与运行监控**：实时状态与显存监控、服务日志查看、OpenAI 兼容接口测速（TTFT / tok/s）。
-- **网络加速与镜像**：内置优选 GitHub 镜像池（支持自定义首选/备用镜像），下载前并行测速择优、自动过滤返回网页的无效镜像并临时拉黑失败线路；支持 ModelScope / hf-mirror 多源自动切换与防串包断点续传、PyPI 镜像、HTTP 代理与 GitHub / Hugging Face Token（Token 仅发往对应官方域名或配置的镜像）。
+- **网络加速与镜像**：内置 GitHub 镜像池保留原有 `ghproxy.net`、`gh-proxy.com`、`ghfile.geekertao.top` 并加入 `ghproxy.vip`、`ghproxy.xyz`（支持自定义首选/备用镜像）；**GitHub 官方原地址始终保留在候选池并参与并行测速**，兼容挂 VPN 加速（自定义 HTTP/SOCKS 代理、系统代理、`HTTP_PROXY`/`HTTPS_PROXY` 或 TUN 全局透明代理，自动读取 Windows / GNOME 系统代理），官方原地址最快时优先走官方源；自动过滤返回网页的无效镜像并临时拉黑失败线路，支持 ModelScope / hf-mirror 多源自动切换与防串包断点续传、PyPI 镜像与 GitHub / Hugging Face Token（Token 仅发往对应官方域名）。
 
 ## 界面预览
 

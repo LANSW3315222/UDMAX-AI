@@ -9,8 +9,8 @@ const path = require('path');
 const crypto = require('crypto');
 
 const {
-  parseMirrorList, getGithubMirrorPrefixes, buildUrlCandidates,
-  extractCanonicalGithubUrl, downloadFile
+  parseMirrorList, getGithubMirrorPrefixes, buildUrlCandidates, buildAttemptPlan,
+  extractCanonicalGithubUrl, downloadFile, DEFAULT_GITHUB_MIRRORS
 } = require('../src/backend/download');
 
 const TOTAL = 2 * 1024 * 1024; // 2 MB test payload
@@ -156,7 +156,7 @@ test('downloadFile stall watchdog switches from hung source to working fallback 
 test('builtin mirror pool is updated and fallbackUrls inherit correct host groups', () => {
   const { DEFAULT_GITHUB_MIRRORS } = require('../src/backend/download');
   assert.equal(DEFAULT_GITHUB_MIRRORS[0], 'https://ghproxy.vip/');
-  assert.ok(!DEFAULT_GITHUB_MIRRORS.some(m => m.includes('ghfile.geekertao.top')));
+  assert.ok(DEFAULT_GITHUB_MIRRORS.some(m => m.includes('ghfile.geekertao.top')));
   const modelUrl = 'https://modelscope.cn/models/org/m/resolve/master/a.gguf';
   const fb = buildUrlCandidates(modelUrl, { network: { modelSource: 'modelscope' } }, [
     'https://hf-mirror.com/org/m/resolve/main/a.gguf',
@@ -224,4 +224,41 @@ test('downloadFile rejects HTTP 200 HTML mirror landing pages and resumes safely
     assert.equal(sha256(fs.readFileSync(dest)), PAYLOAD_SHA);
     assert.equal(fs.existsSync(dest + '.part.meta'), false);
   });
+});
+
+test('GitHub mirror pool preserves original mirrors and keeps official origin URL in candidates', () => {
+  for (const orig of ['https://ghproxy.net/', 'https://gh-proxy.com/', 'https://ghfile.geekertao.top/']) {
+    assert.ok(DEFAULT_GITHUB_MIRRORS.includes(orig), `original mirror ${orig} must be preserved`);
+  }
+  const gh = 'https://github.com/ggml-org/llama.cpp/releases/download/b13909/pkg.tar.gz';
+  const cands = buildUrlCandidates(gh, { network: { useSystemProxy: false } }, []);
+  for (const orig of DEFAULT_GITHUB_MIRRORS) {
+    assert.ok(cands.some(c => c.url === orig + gh), `candidate missing ${orig}`);
+  }
+  const official = cands.filter(c => c.url === gh && !c.isMirror);
+  assert.equal(official.length, 1, 'official GitHub origin must appear exactly once');
+
+  // Custom preferred mirror goes first, official origin stays right behind it.
+  const custom = buildUrlCandidates(gh, { network: { githubMirror: 'https://custom.example/', useSystemProxy: false } }, []);
+  assert.equal(custom[0].url, 'https://custom.example/' + gh);
+  assert.equal(custom[1].url, gh);
+});
+
+test('GitHub official origin tries VPN/proxy first and keeps direct (TUN VPN) attempt; api.github.com never mirror-wrapped', async () => {
+  const gh = 'https://github.com/ggml-org/llama.cpp/releases/download/b13909/pkg.tar.gz';
+  const net = { proxyUrl: 'http://127.0.0.1:7890', useSystemProxy: false, autoMirrorSwitch: true };
+  const plan = await buildAttemptPlan(gh, { network: net }, []);
+  const officialAttempts = plan.filter(a => !a.isMirror);
+  assert.ok(officialAttempts.length >= 2);
+  assert.equal(officialAttempts[0].proxy, 'http://127.0.0.1:7890');
+  assert.ok(officialAttempts.some(a => a.proxy === ''));
+  // Official origin attempts appear in the top window (not pushed past all mirrors)
+  assert.ok(plan.slice(0, 4).some(a => !a.isMirror && a.proxy === 'http://127.0.0.1:7890'));
+
+  const apiUrl = 'https://api.github.com/repos/ggml-org/llama.cpp/releases/latest';
+  const apiPlan = await buildAttemptPlan(apiUrl, { network: net }, []);
+  assert.ok(apiPlan.length >= 2);
+  assert.ok(apiPlan.every(a => a.url === apiUrl && !a.isMirror));
+  assert.equal(apiPlan[0].proxy, 'http://127.0.0.1:7890');
+  assert.equal(apiPlan[apiPlan.length - 1].proxy, '');
 });
